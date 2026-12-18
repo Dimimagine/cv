@@ -503,6 +503,27 @@ a {
   text-align: left;
 }
 
+.pub-id-bar {
+  background: var(--soft-bg);
+  border: 1px solid var(--rule);
+  border-inline-start: 3.5px solid var(--navy);
+  border-radius: 3px;
+  padding: 0.7rem 0.95rem;
+  margin-block: 0 1.35rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.pub-id-bar p {
+  margin: 0 0 0.25rem 0;
+  text-align: left;
+}
+
+.pub-id-bar p:last-child {
+  margin-block-end: 0;
+}
+
 .web-footer {
   text-align: center;
   color: var(--muted);

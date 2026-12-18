@@ -11,6 +11,8 @@
   --page-bg: #E7ECE9;
   --white: #FFFFFF;
   --accent-link: #124072;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-serif: "Noto Serif", Georgia, serif;
 }
 
 *,
@@ -21,15 +23,19 @@
 
 html {
   scroll-behavior: smooth;
+  font-synthesis: none;
 }
 
 body {
   margin: 0;
-  font-family: "Lora", Georgia, "Times New Roman", serif;
-  font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1rem);
-  line-height: 1.42;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.04rem);
+  line-height: 1.48;
   color: var(--ink);
   background: var(--page-bg);
+  font-synthesis: none;
+  font-variant-ligatures: no-contextual;
+  font-feature-settings: "calt" 0, "dlig" 0;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -59,7 +65,7 @@ body {
   padding: 0.65rem 1rem;
   background: var(--ink);
   color: var(--white);
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.88rem;
   font-weight: 700;
   text-decoration: none;
@@ -74,7 +80,7 @@ body {
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   border-block-end: 1px solid var(--rule);
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
 }
 
 .site-header.is-measuring * {
@@ -265,19 +271,19 @@ body {
 /* === Two-Page Visual CV Canvas === */
 .pages-stage {
   container: shortpage / inline-size;
-  max-inline-size: 920px;
+  max-inline-size: 980px;
   margin-inline: auto;
-  padding-block: 1.5rem 2rem;
+  padding-block: 1.5rem 2.25rem;
   padding-inline: 1rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
+  gap: 2rem;
 }
 
 .cv-sheet {
   background: var(--white);
   display: grid;
-  grid-template-columns: 33.8% minmax(0, 1fr);
+  grid-template-columns: 35% minmax(0, 1fr);
   box-shadow: 0 8px 30px rgba(22, 30, 26, 0.14);
   border-radius: 3px;
   min-inline-size: 0;
@@ -293,62 +299,84 @@ body {
 }
 
 .sidebar-pad {
-  padding: 1.15rem 1.05rem;
+  padding: 1.45rem 1.2rem;
+}
+
+.sheet-1 .sidebar-pad {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+.sheet-2 .sidebar-pad {
+  padding: 0.95rem 1.2rem 1.05rem 1.2rem;
 }
 
 .sidebar-band-slate {
   background: var(--slate);
-  padding: 0.85rem 1.05rem;
+  padding: 1.1rem 1.2rem;
 }
 
 .sidebar-band-sage {
   background: var(--sage-band);
-  padding: 0.85rem 1.05rem 1rem 1.05rem;
+  padding: 1.1rem 1.2rem 1.35rem 1.2rem;
   flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .brand-top {
   text-align: center;
-  padding-block-end: 0.85rem;
+  padding-block-end: 0.45rem;
+}
+
+.sheet-2 .brand-top {
+  padding-block-end: 0.25rem;
 }
 
 .brand-top h1,
 .brand-top .p2-name {
   margin: 0;
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: clamp(0.96rem, 0.72rem + 1.1vw, 1.28rem);
+  font-family: var(--font-sans);
+  font-size: clamp(1.06rem, 0.78rem + 1.15vw, 1.4rem);
   font-weight: 800;
-  letter-spacing: 0.02em;
-  line-height: 1.18;
+  letter-spacing: 0.015em;
+  line-height: 1.2;
   color: var(--ink);
   text-transform: uppercase;
   overflow-wrap: break-word;
 }
 
 .brand-top .brand-role {
-  margin: 0.35rem 0 0 0;
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  line-height: 1.32;
+  margin: 0.42rem 0 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1.36;
   text-transform: uppercase;
   color: var(--ink);
 }
 
 .brand-top .brand-creds {
-  margin: 0.28rem 0 0 0;
-  font-size: 0.72rem;
-  font-weight: 600;
+  margin: 0.32rem 0 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
   color: var(--ink);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0, "dlig" 0;
 }
 
 .brand-top .stage-name {
-  margin: 0.35rem 0 0 0;
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.69rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  margin: 0.32rem 0 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -363,36 +391,30 @@ body {
 }
 
 .p2-logo-wrap {
-  padding-block: 0.7rem 0.45rem;
+  padding-block: 0.35rem 0.5rem;
   display: grid;
   place-items: center;
 }
 
 .p2-logo-wrap img {
   display: block;
-  inline-size: 88px;
+  inline-size: 98px;
   aspect-ratio: 210 / 222;
   block-size: auto;
 }
 
 /* Sidebar Double-Ruled Headings */
 .side-h {
-  margin: 0.65rem 0 0.55rem 0;
-  padding-block: 0.22rem;
+  margin: 0 0 0.65rem 0;
+  padding-block: 0.25rem;
   border-block-start: 2px solid var(--ink);
   border-block-end: 1.5px solid var(--ink);
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink);
-}
-
-.sidebar-pad > .side-h:first-child,
-.sidebar-band-slate > .side-h:first-child,
-.sidebar-band-sage > .side-h:first-child {
-  margin-block-start: 0;
 }
 
 .contact-list {
@@ -400,28 +422,36 @@ body {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.32rem;
-  font-size: 0.78rem;
+  gap: 0.44rem;
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 500;
 }
 
 .contact-list li {
-  line-height: 1.32;
+  line-height: 1.35;
 }
 
 .contact-label {
   display: block;
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.68rem;
+  font-family: var(--font-sans);
+  font-size: 0.69rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
+  margin-block-end: 0.06rem;
 }
 
 .sidebar a {
   color: var(--ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
   font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: auto;
   overflow-wrap: anywhere;
 }
 
@@ -431,12 +461,12 @@ body {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.42rem;
+  gap: 0.52rem;
 }
 
 .skill-row {
   display: grid;
-  gap: 0.14rem;
+  gap: 0.16rem;
 }
 
 .skill-meta {
@@ -444,28 +474,28 @@ body {
   justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.15rem 0.45rem;
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.71rem;
-  font-weight: 700;
-  line-height: 1.2;
+  gap: 0.12rem 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  font-weight: 600;
+  line-height: 1.24;
 }
 
 .skill-level {
-  font-family: "Lora", Georgia, serif;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-weight: 400;
   font-style: italic;
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   margin-inline-start: auto;
 }
 
 .skill-track {
   inline-size: 100%;
-  block-size: 6px;
+  block-size: 6.5px;
   border-radius: 999px;
   background: var(--sage-track);
   overflow: hidden;
-  border: 0.5px solid rgba(22, 30, 26, 0.25);
+  border: 0.5px solid rgba(22, 30, 26, 0.28);
 }
 
 .sidebar-band-slate .skill-track {
@@ -485,56 +515,61 @@ body {
 
 /* Right Main Column */
 .main-col {
-  padding: 1.2rem 1.45rem;
+  padding: 1.55rem 1.75rem;
   min-inline-size: 0;
   color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
 }
 
 .bio-lead {
-  margin: 0 0 0.75rem 0;
-  font-size: 0.86rem;
-  line-height: 1.46;
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.54;
   text-align: justify;
 }
 
+.main-block {
+  min-inline-size: 0;
+}
+
 .main-h {
-  margin: 0.8rem 0 0.55rem 0;
-  padding-block: 0.2rem;
+  margin: 0 0 0.7rem 0;
+  padding-block: 0.24rem;
   border-block-start: 2px solid var(--ink);
   border-block-end: 1.5px solid var(--ink);
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.88rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
   color: var(--ink);
   text-align: center;
-}
-
-.main-col > .main-h:first-child {
-  margin-block-start: 0;
 }
 
 /* Timeline Two-Column Entries */
 .edu-list,
 .exp-list {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.62rem;
 }
 
 .tl-row {
   display: grid;
-  grid-template-columns: 4.9rem minmax(0, 1fr);
-  gap: 0.65rem;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  gap: 0.75rem;
   align-items: start;
-  font-size: 0.82rem;
-  line-height: 1.36;
+  font-size: 0.88rem;
+  line-height: 1.44;
 }
 
 .tl-date {
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 0.77rem;
+  font-weight: 600;
   color: var(--muted);
   padding-block-start: 0.08rem;
 }
@@ -544,38 +579,44 @@ body {
 }
 
 .tl-title {
-  margin: 0 0 0.14rem 0;
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.83rem;
+  margin: 0 0 0.16rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--ink);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0, "dlig" 0;
 }
 
 .tl-sub {
   margin: 0;
   color: var(--muted);
-  font-size: 0.79rem;
+  font-size: 0.85rem;
 }
 
 .tl-bullets {
-  margin: 0.2rem 0 0 0;
-  padding-inline-start: 1.05rem;
-  font-size: 0.79rem;
-  line-height: 1.34;
+  margin: 0.24rem 0 0 0;
+  padding-inline-start: 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.42;
 }
 
 .tl-bullets li {
-  margin-block-end: 0.16rem;
+  margin-block-end: 0.22rem;
+}
+
+.tl-bullets li:last-child {
+  margin-block-end: 0;
 }
 
 /* Numbered Achievements */
 .ach-list {
   margin: 0;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: 1.35rem;
   display: grid;
-  gap: 0.28rem;
-  font-size: 0.79rem;
-  line-height: 1.34;
+  gap: 0.48rem;
+  font-size: 0.87rem;
+  line-height: 1.46;
 }
 
 .ach-list li strong {
@@ -588,11 +629,15 @@ body {
   overflow-wrap: anywhere;
 }
 
+.print-colophon {
+  display: none;
+}
+
 .web-footer {
   text-align: center;
   color: var(--muted);
-  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
   padding-block: 0 2rem;
   padding-inline: 1rem;
 }
@@ -610,7 +655,7 @@ body {
 
   .tl-row {
     grid-template-columns: 1fr;
-    gap: 0.12rem;
+    gap: 0.14rem;
   }
 
   .bio-lead {
@@ -651,7 +696,7 @@ body {
   .cv-sheet {
     inline-size: 210mm;
     block-size: 297mm;
-    grid-template-columns: 71mm minmax(0, 1fr);
+    grid-template-columns: 74mm minmax(0, 1fr);
     box-shadow: none;
     border-radius: 0;
     overflow: clip;
@@ -662,133 +707,193 @@ body {
     break-before: page;
   }
 
-  .sidebar-pad {
-    padding: 6.5mm 5.2mm;
+  .sheet-1 .sidebar-pad {
+    padding: 8.5mm 5.8mm 9mm 5.8mm;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .sheet-2 .sidebar-pad {
+    padding: 3.8mm 5.8mm 4.5mm 5.8mm;
   }
 
   .sidebar-band-slate {
-    padding: 4.5mm 5.2mm;
+    padding: 5.2mm 5.8mm;
   }
 
   .sidebar-band-sage {
-    padding: 4.5mm 5.2mm 5mm 5.2mm;
+    padding: 5.5mm 5.8mm 6.5mm 5.8mm;
+    justify-content: flex-start;
   }
 
-  .main-col {
-    padding: 6.2mm 7.2mm 5.5mm 7.2mm;
+  .sidebar-band-slate .skill-list {
+    gap: 2.7mm;
+  }
+
+  .sidebar-band-sage .skill-list {
+    gap: 3.15mm;
+  }
+
+  .sheet-1 .main-col {
+    padding: 8.5mm 8.2mm 8mm 8.2mm;
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .sheet-2 .main-col {
+    padding: 9mm 8.2mm 7.5mm 8.2mm;
+    gap: 0;
+    justify-content: space-between;
   }
 
   .brand-top {
-    padding-block-end: 3.5mm;
+    padding-block-end: 2mm;
   }
 
   .brand-top h1,
   .brand-top .p2-name {
-    font-size: 13.5pt;
+    font-size: 14.5pt;
+    line-height: 1.18;
   }
 
   .brand-top .brand-role {
-    font-size: 7.4pt;
-    margin-block-start: 1.5mm;
+    font-size: 7.9pt;
+    margin-block-start: 1.8mm;
+    line-height: 1.32;
   }
 
   .brand-top .brand-creds,
   .brand-top .stage-name {
-    font-size: 7.2pt;
-    margin-block-start: 1.2mm;
+    font-size: 7.7pt;
+    margin-block-start: 1.3mm;
   }
 
   .p2-logo-wrap {
-    padding-block: 3mm 2mm;
+    padding-block: 2.5mm 1.8mm;
   }
 
   .p2-logo-wrap img {
-    inline-size: 22mm;
+    inline-size: 24.5mm;
   }
 
   .side-h {
-    margin: 3mm 0 2.2mm 0;
-    padding-block: 1mm;
-    font-size: 8.2pt;
+    margin: 0 0 2.6mm 0;
+    padding-block: 1.2mm;
+    font-size: 8.8pt;
   }
 
   .contact-list {
-    gap: 1.6mm;
-    font-size: 7.7pt;
+    gap: 2.2mm;
+    font-size: 8.15pt;
   }
 
   .contact-label {
-    font-size: 6.8pt;
+    font-size: 6.95pt;
   }
 
   .skill-list {
-    gap: 1.85mm;
+    gap: 2.4mm;
   }
 
   .skill-meta {
-    font-size: 7.3pt;
+    font-size: 7.7pt;
+    line-height: 1.22;
   }
 
   .skill-level {
-    font-size: 6.8pt;
+    font-size: 7.2pt;
   }
 
   .skill-track {
-    block-size: 4.5px;
+    block-size: 5px;
   }
 
   .bio-lead {
-    font-size: 8.8pt;
-    line-height: 1.38;
-    margin-block-end: 3.2mm;
+    font-size: 9.25pt;
+    line-height: 1.46;
   }
 
   .main-h {
-    margin: 3.2mm 0 2.4mm 0;
-    padding-block: 0.9mm;
-    font-size: 9pt;
+    margin: 0 0 2.8mm 0;
+    padding-block: 1.1mm;
+    font-size: 9.5pt;
   }
 
   .edu-list,
   .exp-list {
-    gap: 2mm;
+    gap: 2.6mm;
+  }
+
+  .sheet-2 .edu-list,
+  .sheet-2 .exp-list {
+    gap: 3.6mm;
   }
 
   .tl-row {
-    grid-template-columns: 19.5mm minmax(0, 1fr);
-    gap: 2.5mm;
-    font-size: 8.1pt;
-    line-height: 1.31;
+    grid-template-columns: 20.5mm minmax(0, 1fr);
+    gap: 2.8mm;
+    font-size: 8.55pt;
+    line-height: 1.37;
+  }
+
+  .sheet-2 .tl-row {
+    font-size: 8.8pt;
+    line-height: 1.42;
   }
 
   .tl-date {
-    font-size: 7.2pt;
+    font-size: 7.5pt;
   }
 
   .tl-title {
-    font-size: 8.3pt;
-    margin-block-end: 0.5mm;
-  }
-
-  .tl-sub {
-    font-size: 7.8pt;
-  }
-
-  .tl-bullets {
-    margin-block-start: 0.8mm;
-    padding-inline-start: 4mm;
-    font-size: 7.8pt;
-    line-height: 1.29;
-  }
-
-  .tl-bullets li {
+    font-size: 8.75pt;
     margin-block-end: 0.65mm;
   }
 
+  .sheet-2 .tl-title {
+    font-size: 9pt;
+  }
+
+  .tl-sub {
+    font-size: 8.2pt;
+    line-height: 1.35;
+  }
+
+  .tl-bullets {
+    margin-block-start: 1mm;
+    padding-inline-start: 4.2mm;
+    font-size: 8.2pt;
+    line-height: 1.35;
+  }
+
+  .sheet-2 .tl-bullets {
+    font-size: 8.55pt;
+    line-height: 1.4;
+  }
+
+  .tl-bullets li {
+    margin-block-end: 0.85mm;
+  }
+
+  .sheet-2 .tl-bullets li {
+    margin-block-end: 1.3mm;
+  }
+
   .ach-list {
-    padding-inline-start: 4.5mm;
-    gap: 1.3mm;
-    font-size: 7.75pt;
-    line-height: 1.29;
+    padding-inline-start: 5mm;
+    gap: 2.4mm;
+    font-size: 8.65pt;
+    line-height: 1.44;
+  }
+
+  .print-colophon {
+    display: block;
+    margin: 0;
+    padding-block-start: 2.5mm;
+    border-block-start: 0.75pt solid var(--rule);
+    font-family: var(--font-sans);
+    font-size: 7.3pt;
+    color: var(--muted);
+    text-align: center;
   }
 }

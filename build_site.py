@@ -2,10 +2,12 @@
 """
 Static bilingual GitHub Pages generator for Dimitrios Chatzitheodosiou (Dec 2026).
 Builds:
-  - index.html        (English Full Academic CV & Record of Publications/Art)
-  - el/index.html     (Greek Full Academic CV & Record of Publications/Art)
-  - short/index.html  (English 2-Page Visual CV)
-  - short/el/index.html (Greek 2-Page Visual CV)
+  - index.html              (English Full Academic CV & Record of Publications/Art)
+  - el/index.html           (Greek Full Academic CV & Record of Publications/Art)
+  - publications/index.html (English Standalone Record of Publications & Artistic Work)
+  - publications/el/index.html (Greek Standalone Record of Publications & Artistic Work)
+  - short/index.html        (English 2-Page Visual CV)
+  - short/el/index.html     (Greek 2-Page Visual CV)
 """
 
 import html as html_mod
@@ -94,66 +96,25 @@ def cls_url(text, base=""):
     return ""
 
 
-def render_navbar(cfg):
-    is_el = cfg["lang"] == "el"
-    skip_label = "Μετάβαση στο περιεχόμενο" if is_el else "Skip to main content"
-    nav_label = "Κύρια" if is_el else "Primary"
-    menu_label = "Μενού" if is_el else "Menu"
-    home_text = "Δ. Χατζηθεοδοσίου" if is_el else "D. Chatzitheodosiou"
-    acad_label = "Ακαδημαϊκό Βιογραφικό" if is_el else "Academic CV"
-    pubs_label = "Δημοσιεύσεις & Έργο" if is_el else "Publications & Art"
-    short_label = "Δισέλιδο Βιογραφικό" if is_el else "2-Page Visual CV"
-    pdf_label = "Λήψη PDF" if is_el else "Download PDF"
-    print_label = "Εκτύπωση" if is_el else "Print"
-    other_lang_label = "English" if is_el else "Ελληνικά"
-    other_lang_code = "en" if is_el else "el"
-
-    cur_acad = ' aria-current="page"' if cfg["active"] == "academic" else ""
-    cur_short = ' aria-current="page"' if cfg["active"] == "short" else ""
-
-    return f"""<a href="#main-content" class="skip-link visually-hidden">{skip_label}</a>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="site-logo" href="{PORTFOLIO_CV_URL}">{home_text}</a>
-    <nav class="site-nav" aria-label="{nav_label}">
-      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-          <rect x="1" y="2.5" width="14" height="1.8" rx="0.9"/>
-          <rect x="1" y="7.1" width="14" height="1.8" rx="0.9"/>
-          <rect x="1" y="11.7" width="14" height="1.8" rx="0.9"/>
-        </svg>
-        <span>{menu_label}</span>
-      </button>
-      <ul id="site-menu" class="site-menu" popover="auto">
-        <li><a href="{cfg['acad_href']}"{cur_acad}>{acad_label}</a></li>
-        <li><a href="{cfg['pubs_href']}">{pubs_label}</a></li>
-        <li><a href="{cfg['short_href']}"{cur_short}>{short_label}</a></li>
-        <li><a class="nav-pill" href="{cfg['lang_href']}" lang="{other_lang_code}">{other_lang_label}</a></li>
-        <li><a class="nav-pill" href="{cfg['pdf_href']}" download>{pdf_label}</a></li>
-        <li><button type="button" class="nav-btn nav-pill" data-print-btn>{print_label}</button></li>
-      </ul>
-    </nav>
-  </div>
-</header>"""
+def sub_h(pair):
+    return f'<h4><span class="sub-title">{html_mod.escape(pair[0])}</span><span class="sub-date">{html_mod.escape(pair[1])}</span></h4>'
 
 
-def render_academic_page(lang, data):
-    is_el = (lang == "el")
-    prefix = "../" if is_el else ""
-    nav_cfg = {
-        "lang": lang,
-        "active": "academic",
-        "acad_href": "./index.html",
-        "pubs_href": "#publications",
-        "short_href": f"{prefix}short/{'el/' if is_el else ''}index.html",
-        "lang_href": f"{'../index.html' if is_el else 'el/index.html'}",
-        "pdf_href": f"{prefix}pdf/dimitrios-chatzitheodosiou-academic-cv-{'el' if is_el else 'en'}.pdf",
-    }
-    navbar_html = render_navbar(nav_cfg)
+def bullets(items):
+    return f'<ul>{"".join(f"<li{cls_url(x)}>{rich_to_html(x)}</li>" for x in items)}</ul>'
 
-    lbl = {
+
+def bibs(items):
+    return "".join(f'<p{cls_url(x, "bib")}>{rich_to_html(x)}</p>' for x in items)
+
+
+def get_scholarly_labels(lang):
+    return {
         "el": {
             "title": "Ακαδημαϊκό Βιογραφικό & Κατάλογος Έργου – Δημήτριος Χατζηθεοδοσίου (Δεκέμβριος 2026)",
+            "pubs_title": "Κατάλογος Επιστημονικών Δημοσιευμάτων & Καλλιτεχνικού Έργου – Δημήτριος Χατζηθεοδοσίου (Δεκέμβριος 2026)",
+            "pubs_kicker": "ΚΑΤΑΛΟΓΟΣ ΕΡΓΟΥ",
+            "pubs_sub": "Αυτοτελής Κατάλογος Επιστημονικών Δημοσιευμάτων, Έρευνας & Καλλιτεχνικής Δημιουργίας",
             "part_a_k": "ΜΕΡΟΣ Α΄",
             "part_a_t": "ΑΚΑΔΗΜΑΪΚΟ ΒΙΟΓΡΑΦΙΚΟ",
             "part_b_k": "ΜΕΡΟΣ Β΄",
@@ -213,11 +174,15 @@ def render_academic_page(lang, data):
             "b7_5": "7.5 Μεταφράσεις",
             "b7_6": "7.6 Ποίηση",
             "b7_7": "7.7 Μανιφέστα",
+            "directing_ref_link": "Αναλυτικός χρονολογικός κατάλογος παραστάσεων και σκηνοθετικών μελετών: [Ακαδημαϊκό Βιογραφικό (Ενότητες 15.2–15.3)]({href})",
             "footer_line": "Δημόσια έκδοση χωρίς υπογραφή · Τελευταία ενημέρωση: Δεκέμβριος 2026",
             "back_port": "Επιστροφή στο Artistic Portfolio",
         },
         "en": {
             "title": "Academic CV & Catalogue of Publications and Artistic Work – Dimitrios Chatzitheodosiou (December 2026)",
+            "pubs_title": "Record of Scientific Publications & Artistic Work – Dimitrios Chatzitheodosiou (December 2026)",
+            "pubs_kicker": "RECORD OF WORK",
+            "pubs_sub": "Standalone Record of Scientific Publications, Research & Artistic Creation",
             "part_a_k": "PART A",
             "part_a_t": "ACADEMIC CURRICULUM VITAE",
             "part_b_k": "PART B",
@@ -277,25 +242,139 @@ def render_academic_page(lang, data):
             "b7_5": "7.5 Translations & Stage Adaptations",
             "b7_6": "7.6 Poetry Collections",
             "b7_7": "7.7 Manifestos",
+            "directing_ref_link": "Complete chronological record of stage productions and directing studies: [Academic CV (Sections 15.2–15.3)]({href})",
             "footer_line": "Unsigned public web edition · Last updated: December 2026",
             "back_port": "Back to Artistic Portfolio",
         },
     }[lang]
 
-    def sub_h(pair):
-        return f'<h4><span class="sub-title">{html_mod.escape(pair[0])}</span><span class="sub-date">{html_mod.escape(pair[1])}</span></h4>'
 
-    def bullets(items):
-        return f'<ul>{"".join(f"<li{cls_url(x)}>{rich_to_html(x)}</li>" for x in items)}</ul>'
+def render_navbar(cfg):
+    is_el = cfg["lang"] == "el"
+    skip_label = "Μετάβαση στο περιεχόμενο" if is_el else "Skip to main content"
+    nav_label = "Κύρια" if is_el else "Primary"
+    menu_label = "Μενού" if is_el else "Menu"
+    home_text = "Δ. Χατζηθεοδοσίου" if is_el else "D. Chatzitheodosiou"
+    acad_label = "Ακαδημαϊκό Βιογραφικό" if is_el else "Academic CV"
+    pubs_label = "Δημοσιεύσεις & Έργο" if is_el else "Publications & Art"
+    short_label = "Δισέλιδο Βιογραφικό" if is_el else "2-Page Visual CV"
+    pdf_label = "Λήψη PDF" if is_el else "Download PDF"
+    print_label = "Εκτύπωση" if is_el else "Print"
+    other_lang_label = "English" if is_el else "Ελληνικά"
+    other_lang_code = "en" if is_el else "el"
 
-    def bibs(items):
-        return "".join(f'<p{cls_url(x, "bib")}>{rich_to_html(x)}</p>' for x in items)
+    cur_acad = ' aria-current="page"' if cfg["active"] == "academic" else ""
+    cur_pubs = ' aria-current="page"' if cfg["active"] == "publications" else ""
+    cur_short = ' aria-current="page"' if cfg["active"] == "short" else ""
+
+    return f"""<a href="#main-content" class="skip-link visually-hidden">{skip_label}</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="{PORTFOLIO_CV_URL}">{home_text}</a>
+    <nav class="site-nav" aria-label="{nav_label}">
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <rect x="1" y="2.5" width="14" height="1.8" rx="0.9"/>
+          <rect x="1" y="7.1" width="14" height="1.8" rx="0.9"/>
+          <rect x="1" y="11.7" width="14" height="1.8" rx="0.9"/>
+        </svg>
+        <span>{menu_label}</span>
+      </button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href="{cfg['acad_href']}"{cur_acad}>{acad_label}</a></li>
+        <li><a href="{cfg['pubs_href']}"{cur_pubs}>{pubs_label}</a></li>
+        <li><a href="{cfg['short_href']}"{cur_short}>{short_label}</a></li>
+        <li><a class="nav-pill" href="{cfg['lang_href']}" lang="{other_lang_code}">{other_lang_label}</a></li>
+        <li><a class="nav-pill" href="{cfg['pdf_href']}" download>{pdf_label}</a></li>
+        <li><button type="button" class="nav-btn nav-pill" data-print-btn>{print_label}</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>"""
+
+
+def render_part_b_sections(pb, lbl, directing_href=None):
+    va = pb["visual_art_full"]
+    directing_ref = ""
+    if directing_href:
+        directing_ref = f'<p>{rich_to_html(lbl["directing_ref_link"].format(href=directing_href))}</p>'
+
+    return f"""    <h3>{lbl['b1']}</h3>
+    <p>{rich_to_html(pb['profile'])}</p>
+
+    <h3>{lbl['b2']}</h3>
+    {bibs(pb['sci_pubs'])}
+
+    <h3>{lbl['b3']}</h3>
+    {bibs(pb['talks_2026'])}
+
+    <h3>{lbl['b4']}</h3>
+    {bibs(pb['digital_pubs'])}
+
+    <h3>{lbl['b5']}</h3>
+    {sub_h(lbl['b5_1'])}{bibs(pb['essays']['common_intelligence'])}
+    {sub_h(lbl['b5_2'])}{bibs(pb['essays']['hub'])}
+    {sub_h(lbl['b5_3'])}{bibs(pb['essays']['kulturosupa'])}
+
+    <h3>{lbl['b6']}</h3>
+    {bibs(pb['unpublished_studies'])}
+
+    <h3>{lbl['b7']}</h3>
+    <h4>{lbl['b7_1']}</h4>
+    <p>{rich_to_html(pb['directing_note'])}</p>
+    {directing_ref}
+
+    <h4>{lbl['b7_2']}</h4>
+    {bibs(pb['performances'])}
+
+    <h4>{lbl['b7_3']}</h4>
+    <h5>{lbl['b7_3a']}</h5>
+    {bullets(va['exhibitions_video'])}
+    <h5>{lbl['b7_3b']}</h5>
+    {bullets(va['digital_scenography'])}
+    <h5>{lbl['b7_3c']}</h5>
+    {bullets(va['scenography_realized'])}
+    <p class="indent"><em>{lbl['b7_3c_note']}</em></p>
+    {bullets(va['scenography_unproduced'])}
+    <h5>{lbl['b7_3d']}</h5>
+    {bullets(va['lighting'])}
+    <h5>{lbl['b7_3e']}</h5>
+    {bullets(va['spatial_mural'])}
+    <h5>{lbl['b7_3f']}</h5>
+    {bullets(va['graphic_illustration'])}
+
+    <h4>{lbl['b7_4']}</h4>
+    {bibs(pb['plays'])}
+
+    <h4>{lbl['b7_5']}</h4>
+    {bibs(pb['translations'])}
+
+    <h4>{lbl['b7_6']}</h4>
+    {bibs(pb['poetry'])}
+
+    <h4>{lbl['b7_7']}</h4>
+    {bibs(pb['manifestos'])}"""
+
+
+def render_academic_page(lang, data):
+    is_el = (lang == "el")
+    prefix = "../" if is_el else ""
+    nav_cfg = {
+        "lang": lang,
+        "active": "academic",
+        "acad_href": "./index.html",
+        "pubs_href": f"{prefix}publications/{'el/' if is_el else ''}index.html",
+        "short_href": f"{prefix}short/{'el/' if is_el else ''}index.html",
+        "lang_href": f"{'../index.html' if is_el else 'el/index.html'}",
+        "pdf_href": f"{prefix}pdf/dimitrios-chatzitheodosiou-academic-cv-{'el' if is_el else 'en'}.pdf",
+    }
+    navbar_html = render_navbar(nav_cfg)
+    lbl = get_scholarly_labels(lang)
 
     hero = data["hero"]
     t = data["teaching"]
     p = data["prof_exp"]
     pb = data["part_b"]
-    va = pb["visual_art_full"]
 
     edu_html = "".join(
         f'<p class="item-title">{rich_to_html("**" + e["title"] + "**")}</p>'
@@ -314,6 +393,8 @@ def render_academic_page(lang, data):
         + "".join(f'<p{cls_url(ln, "indent")}>{rich_to_html(ln)}</p>' for ln in fp["desc"].splitlines())
         for fp in data["funded_projects"]
     )
+
+    s15_2_h = f'<h4 id="directing-record"><span class="sub-title">{html_mod.escape(lbl["s15_2"][0])}</span><span class="sub-date">{html_mod.escape(lbl["s15_2"][1])}</span></h4>'
 
     body_html = f"""<div class="sheet-wrap">
   <main class="cv-sheet">
@@ -386,7 +467,7 @@ def render_academic_page(lang, data):
 
     <h3>{lbl['s15']}</h3>
     {sub_h(lbl['s15_1'])}{bullets(p['production'])}
-    {sub_h(lbl['s15_2'])}{bullets(p['directing'])}
+    {s15_2_h}{bullets(p['directing'])}
     {sub_h(lbl['s15_3'])}{bullets(p['unproduced_studies'])}
     <p><em>{lbl['unprod_note']}</em></p>
     {sub_h(lbl['s15_4'])}{bullets(p['acting'])}
@@ -402,60 +483,7 @@ def render_academic_page(lang, data):
       <div class="ps">{lbl['part_b_s']}</div>
     </div>
 
-    <h3>{lbl['b1']}</h3>
-    <p>{rich_to_html(pb['profile'])}</p>
-
-    <h3>{lbl['b2']}</h3>
-    {bibs(pb['sci_pubs'])}
-
-    <h3>{lbl['b3']}</h3>
-    {bibs(pb['talks_2026'])}
-
-    <h3>{lbl['b4']}</h3>
-    {bibs(pb['digital_pubs'])}
-
-    <h3>{lbl['b5']}</h3>
-    {sub_h(lbl['b5_1'])}{bibs(pb['essays']['common_intelligence'])}
-    {sub_h(lbl['b5_2'])}{bibs(pb['essays']['hub'])}
-    {sub_h(lbl['b5_3'])}{bibs(pb['essays']['kulturosupa'])}
-
-    <h3>{lbl['b6']}</h3>
-    {bibs(pb['unpublished_studies'])}
-
-    <h3>{lbl['b7']}</h3>
-    <h4>{lbl['b7_1']}</h4>
-    <p>{rich_to_html(pb['directing_note'])}</p>
-
-    <h4>{lbl['b7_2']}</h4>
-    {bibs(pb['performances'])}
-
-    <h4>{lbl['b7_3']}</h4>
-    <h5>{lbl['b7_3a']}</h5>
-    {bullets(va['exhibitions_video'])}
-    <h5>{lbl['b7_3b']}</h5>
-    {bullets(va['digital_scenography'])}
-    <h5>{lbl['b7_3c']}</h5>
-    {bullets(va['scenography_realized'])}
-    <p class="indent"><em>{lbl['b7_3c_note']}</em></p>
-    {bullets(va['scenography_unproduced'])}
-    <h5>{lbl['b7_3d']}</h5>
-    {bullets(va['lighting'])}
-    <h5>{lbl['b7_3e']}</h5>
-    {bullets(va['spatial_mural'])}
-    <h5>{lbl['b7_3f']}</h5>
-    {bullets(va['graphic_illustration'])}
-
-    <h4>{lbl['b7_4']}</h4>
-    {bibs(pb['plays'])}
-
-    <h4>{lbl['b7_5']}</h4>
-    {bibs(pb['translations'])}
-
-    <h4>{lbl['b7_6']}</h4>
-    {bibs(pb['poetry'])}
-
-    <h4>{lbl['b7_7']}</h4>
-    {bibs(pb['manifestos'])}
+{render_part_b_sections(pb, lbl)}
   </main>
 </div>
 <footer class="web-footer web-only">
@@ -478,6 +506,99 @@ def render_academic_page(lang, data):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html_mod.escape(lbl['title'])}</title>
 <link rel="stylesheet" href="{prefix}assets/styles-academic.css">{el_print_override}
+<script src="{prefix}assets/nav.js" defer></script>
+</head>
+<body>
+{navbar_html}
+{body_html}
+</body>
+</html>"""
+
+
+def render_publications_page(lang, data):
+    is_el = (lang == "el")
+    prefix = "../../" if is_el else "../"
+    acad_href = "../../el/index.html" if is_el else "../index.html"
+    directing_href = f"{acad_href}#directing-record"
+    nav_cfg = {
+        "lang": lang,
+        "active": "publications",
+        "acad_href": acad_href,
+        "pubs_href": "./index.html",
+        "short_href": f"{prefix}short/{'el/' if is_el else ''}index.html",
+        "lang_href": f"{'../index.html' if is_el else 'el/index.html'}",
+        "pdf_href": f"{prefix}pdf/dimitrios-chatzitheodosiou-publications-{'el' if is_el else 'en'}.pdf",
+    }
+    navbar_html = render_navbar(nav_cfg)
+    lbl = get_scholarly_labels(lang)
+    hero = data["hero"]
+    pb = data["part_b"]
+
+    id_bar_title = "Ακαδημαϊκή Ταυτότητα & Αποθετήρια" if is_el else "Scholarly Identifiers & Archives"
+    cv_link_label = "Πλήρες Ακαδημαϊκό Βιογραφικό" if is_el else "Full Academic Curriculum Vitae"
+
+    id_lines = [
+        f"**{id_bar_title}:** [dchatziaa@film.auth.gr](mailto:dchatziaa@film.auth.gr) · "
+        f"[ORCID: 0009-0007-1527-1662](https://orcid.org/0009-0007-1527-1662) · "
+        f"[Google Scholar](https://scholar.google.com/citations?user=aqbhV4oAAAAJ) · "
+        f"[ResearchGate](https://www.researchgate.net/profile/Dimitrios-Chatzitheodosiou?ev=hdr_xprf) · "
+        f"[Academia.edu](https://auth.academia.edu/DimitriosChatzitheodosiou)",
+        f"**{'Εκδοτικές & Ανοιχτές Πλατφόρμες' if is_el else 'Editorial & Open-Source Platforms'}:** "
+        f"[GitHub: Dimimagine](https://github.com/Dimimagine) · "
+        f"[Deuskouros Pheonix Hub](https://hub.deuskouros.org/) · "
+        f"[Common Intelligence](https://commonintelligence.substack.com/) · "
+        f"[{cv_link_label}]({acad_href})",
+    ]
+
+    if is_el:
+        print_override = (
+            '\n<style>@media print { @page { '
+            '@top-right { content: "Δημήτριος Χατζηθεοδοσίου · Κατάλογος Δημοσιευμάτων & Έργου · Δεκέμβριος 2026"; } '
+            '@bottom-right { content: "Σελίδα " counter(page); } '
+            "} }</style>"
+        )
+    else:
+        print_override = (
+            '\n<style>@media print { @page { '
+            '@top-right { content: "Dimitrios Chatzitheodosiou · Record of Publications & Artistic Work · December 2026"; } '
+            '@bottom-right { content: "Page " counter(page); } '
+            "} }</style>"
+        )
+
+    body_html = f"""<div class="sheet-wrap">
+  <main class="cv-sheet">
+    <div class="doc-hero">
+      <p class="kicker">{html_mod.escape(lbl['pubs_kicker'])}</p>
+      <h1 id="main-content" tabindex="-1">{html_mod.escape(hero['name'])}</h1>
+      <p class="doc-sub">{html_mod.escape(lbl['pubs_sub'])}</p>
+      <p class="doc-role">{html_mod.escape(hero['role_line'])}</p>
+    </div>
+
+    <div class="pub-id-bar">
+      <h2 class="visually-hidden">{id_bar_title}</h2>
+      {"".join(f"<p>{rich_to_html(ln)}</p>" for ln in id_lines)}
+    </div>
+
+    <div id="publications" class="part-banner">
+      <div class="pk">{lbl['part_b_k']}</div>
+      <h2>{lbl['part_b_t']}</h2>
+      <div class="ps">{lbl['part_b_s']}</div>
+    </div>
+
+{render_part_b_sections(pb, lbl, directing_href=directing_href)}
+  </main>
+</div>
+<footer class="web-footer web-only">
+  <p>{lbl['footer_line']} · <a href="{PORTFOLIO_CV_URL}">{lbl['back_port']}</a></p>
+</footer>"""
+
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{html_mod.escape(lbl['pubs_title'])}</title>
+<link rel="stylesheet" href="{prefix}assets/styles-academic.css">{print_override}
 <script src="{prefix}assets/nav.js" defer></script>
 </head>
 <body>
@@ -523,7 +644,7 @@ def render_short_page(lang, d):
         "lang": lang,
         "active": "short",
         "acad_href": f"{prefix}{'el/' if is_el else ''}index.html",
-        "pubs_href": f"{prefix}{'el/' if is_el else ''}index.html#publications",
+        "pubs_href": f"{prefix}publications/{'el/' if is_el else ''}index.html",
         "short_href": "./index.html",
         "lang_href": f"{'../index.html' if is_el else 'el/index.html'}",
         "pdf_href": f"{prefix}pdf/dimitrios-chatzitheodosiou-short-cv-{'el' if is_el else 'en'}.pdf",
@@ -532,6 +653,11 @@ def render_short_page(lang, d):
     portrait_alt = "Δημήτριος Χατζηθεοδοσίου, Σκηνοθέτης και Ερευνητής ΤΝ" if is_el else "Dimitrios Chatzitheodosiou, Theatre Director and AI Researcher"
     logo_alt = "Προσωπικό λογότυπο Δημητρίου Χατζηθεοδοσίου: σκηνοθετική καρέκλα με έμβλημα κυκλωμάτων ΤΝ" if is_el else "Personal emblem of Dimitrios Chatzitheodosiou: director's chair with AI circuit motif"
     back_port = "Επιστροφή στο Artistic Portfolio" if is_el else "Back to Artistic Portfolio"
+    colophon = (
+        "Πλήρες Βιογραφικό &amp; Δημοσιεύσεις: dimimagine.github.io/cv/el/ · Δημόσια έκδοση · Δεκέμβριος 2026"
+        if is_el
+        else "Complete CV &amp; Publications: dimimagine.github.io/cv/ · Unsigned public edition · Dec 2026"
+    )
 
     contact_rows = []
     for label, val, href in d["contact_items"]:
@@ -544,9 +670,7 @@ def render_short_page(lang, d):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html_mod.escape(d['title'])}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="{prefix}assets/fonts.css">
 <link rel="stylesheet" href="{prefix}assets/styles-short.css">
 <script src="{prefix}assets/nav.js" defer></script>
 </head>
@@ -556,28 +680,38 @@ def render_short_page(lang, d):
   <div class="cv-sheet sheet-1">
     <aside class="sidebar">
       <div class="sidebar-pad">
-        <div class="brand-top">
+        <div class="side-block brand-top">
           <h1 id="main-content" tabindex="-1">{html_mod.escape(d['name'])}</h1>
           <p class="brand-role">{html_mod.escape(d['p1_role'])}</p>
         </div>
 
-        <h2 class="side-h">{html_mod.escape(d['sidebar_contact_h'])}</h2>
-        <ul class="contact-list">{"".join(contact_rows)}</ul>
+        <section class="side-block">
+          <h2 class="side-h">{html_mod.escape(d['sidebar_contact_h'])}</h2>
+          <ul class="contact-list">{"".join(contact_rows)}</ul>
+        </section>
 
-        <h2 class="side-h">{html_mod.escape(d['languages_h'])}</h2>
-        {render_skill_list(d['languages'])}
+        <section class="side-block">
+          <h2 class="side-h">{html_mod.escape(d['languages_h'])}</h2>
+          {render_skill_list(d['languages'])}
+        </section>
 
-        <h2 class="side-h">{html_mod.escape(d['soft_h'])}</h2>
-        {render_skill_list(d['soft_skills'])}
+        <section class="side-block">
+          <h2 class="side-h">{html_mod.escape(d['soft_h'])}</h2>
+          {render_skill_list(d['soft_skills'])}
+        </section>
       </div>
     </aside>
 
     <div class="main-col">
       <p class="bio-lead">{html_mod.escape(d['bio'])}</p>
-      <h2 class="main-h">{html_mod.escape(d['edu_h'])}</h2>
-      {render_timeline(d['education'])}
-      <h2 class="main-h">{html_mod.escape(d['exp_p1_h'])}</h2>
-      {render_timeline(d['exp_p1'])}
+      <section class="main-block">
+        <h2 class="main-h">{html_mod.escape(d['edu_h'])}</h2>
+        {render_timeline(d['education'])}
+      </section>
+      <section class="main-block">
+        <h2 class="main-h">{html_mod.escape(d['exp_p1_h'])}</h2>
+        {render_timeline(d['exp_p1'])}
+      </section>
     </div>
   </div>
 
@@ -608,12 +742,17 @@ def render_short_page(lang, d):
     </aside>
 
     <div class="main-col">
-      <h2 class="main-h">{html_mod.escape(d['exp_p2_h'])}</h2>
-      {render_timeline(d['exp_p2'])}
-      <h2 class="main-h">{html_mod.escape(d['ach_h'])}</h2>
-      <ol class="ach-list">
-        {"".join(f"<li>{a}</li>" for a in d['achievements'])}
-      </ol>
+      <section class="main-block">
+        <h2 class="main-h">{html_mod.escape(d['exp_p2_h'])}</h2>
+        {render_timeline(d['exp_p2'])}
+      </section>
+      <section class="main-block">
+        <h2 class="main-h">{html_mod.escape(d['ach_h'])}</h2>
+        <ol class="ach-list">
+          {"".join(f"<li>{a}</li>" for a in d['achievements'])}
+        </ol>
+      </section>
+      <p class="print-colophon">{colophon}</p>
     </div>
   </div>
 </main>
@@ -632,6 +771,8 @@ def main():
     outputs = [
         (os.path.join(BASE_DIR, "index.html"), render_academic_page("en", en_data)),
         (os.path.join(BASE_DIR, "el", "index.html"), render_academic_page("el", gr_data)),
+        (os.path.join(BASE_DIR, "publications", "index.html"), render_publications_page("en", en_data)),
+        (os.path.join(BASE_DIR, "publications", "el", "index.html"), render_publications_page("el", gr_data)),
         (os.path.join(BASE_DIR, "short", "index.html"), render_short_page("en", short_data["en"])),
         (os.path.join(BASE_DIR, "short", "el", "index.html"), render_short_page("el", short_data["el"])),
     ]
