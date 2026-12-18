@@ -1,0 +1,794 @@
+/* Fancy 2-Page Visual CV Stylesheet (EN + EL) */
+:root {
+  --sage: #88A895;
+  --sage-track: #D4E2D9;
+  --slate: #7FA3AE;
+  --slate-track: #D2E1E6;
+  --sage-band: #7FA186;
+  --ink: #161E1A;
+  --muted: #3A4740;
+  --rule: #CBD5E1;
+  --page-bg: #E7ECE9;
+  --white: #FFFFFF;
+  --accent-link: #124072;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1rem);
+  line-height: 1.42;
+  color: var(--ink);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a:any-link, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-link);
+  outline-offset: 3px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 2000;
+  padding: 0.65rem 1rem;
+  background: var(--ink);
+  color: var(--white);
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+/* === Shared Accessible Navbar === */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid var(--rule);
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+.header-inner {
+  display: flex;
+  align-items: safe center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-inline-size: 1100px;
+  margin-inline: auto;
+  padding-block: 0.55rem;
+  padding-inline: 1rem;
+}
+
+.header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 24px;
+  min-inline-size: 0;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.site-logo:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.menu-button {
+  anchor-name: --menu-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 36px;
+  min-inline-size: 36px;
+  padding: 0.4rem 0.85rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 3.75rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(85dvw, 21rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 5rem);
+  margin: 0.4rem 0 0 0;
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  list-style: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@supports not selector(:popover-open) {
+  .site-menu[popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.site-menu[popover]:is(:popover-open, .\:popover-open) {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.site-menu a,
+.site-menu .nav-btn {
+  display: inline-flex;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 36px;
+  min-inline-size: 24px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.site-menu a:hover,
+.site-menu .nav-btn:hover {
+  background: #EDF3EF;
+}
+
+.site-menu [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  background: #DCE7E0;
+}
+
+.site-menu .nav-pill {
+  border: 1px solid var(--ink);
+  font-weight: 600;
+}
+
+.site-menu .nav-pill:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+.site-header.is-wide .site-menu a,
+.site-header.is-wide .site-menu .nav-btn {
+  inline-size: auto;
+  min-block-size: 32px;
+  padding: 0.32rem 0.6rem;
+  font-size: 0.82rem;
+}
+
+@media (pointer: coarse) {
+  .menu-button,
+  .site-menu a,
+  .site-menu .nav-btn {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+@media (forced-colors: active) {
+  .site-menu [aria-current="page"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* === Two-Page Visual CV Canvas === */
+.pages-stage {
+  container: shortpage / inline-size;
+  max-inline-size: 920px;
+  margin-inline: auto;
+  padding-block: 1.5rem 2rem;
+  padding-inline: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+
+.cv-sheet {
+  background: var(--white);
+  display: grid;
+  grid-template-columns: 33.8% minmax(0, 1fr);
+  box-shadow: 0 8px 30px rgba(22, 30, 26, 0.14);
+  border-radius: 3px;
+  min-inline-size: 0;
+}
+
+/* Left Sidebars */
+.sidebar {
+  background: var(--sage);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.sidebar-pad {
+  padding: 1.15rem 1.05rem;
+}
+
+.sidebar-band-slate {
+  background: var(--slate);
+  padding: 0.85rem 1.05rem;
+}
+
+.sidebar-band-sage {
+  background: var(--sage-band);
+  padding: 0.85rem 1.05rem 1rem 1.05rem;
+  flex: 1 1 auto;
+}
+
+.brand-top {
+  text-align: center;
+  padding-block-end: 0.85rem;
+}
+
+.brand-top h1,
+.brand-top .p2-name {
+  margin: 0;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(0.96rem, 0.72rem + 1.1vw, 1.28rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.18;
+  color: var(--ink);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.brand-top .brand-role {
+  margin: 0.35rem 0 0 0;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.32;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.brand-top .brand-creds {
+  margin: 0.28rem 0 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.brand-top .stage-name {
+  margin: 0.35rem 0 0 0;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.p2-portrait {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 648 / 424;
+  block-size: auto;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.p2-logo-wrap {
+  padding-block: 0.7rem 0.45rem;
+  display: grid;
+  place-items: center;
+}
+
+.p2-logo-wrap img {
+  display: block;
+  inline-size: 88px;
+  aspect-ratio: 210 / 222;
+  block-size: auto;
+}
+
+/* Sidebar Double-Ruled Headings */
+.side-h {
+  margin: 0.65rem 0 0.55rem 0;
+  padding-block: 0.22rem;
+  border-block-start: 2px solid var(--ink);
+  border-block-end: 1.5px solid var(--ink);
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sidebar-pad > .side-h:first-child,
+.sidebar-band-slate > .side-h:first-child,
+.sidebar-band-sage > .side-h:first-child {
+  margin-block-start: 0;
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.32rem;
+  font-size: 0.78rem;
+}
+
+.contact-list li {
+  line-height: 1.32;
+}
+
+.contact-label {
+  display: block;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.sidebar a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+
+/* Skill Bars */
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.42rem;
+}
+
+.skill-row {
+  display: grid;
+  gap: 0.14rem;
+}
+
+.skill-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.45rem;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.71rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.skill-level {
+  font-family: "Lora", Georgia, serif;
+  font-weight: 600;
+  font-style: italic;
+  font-size: 0.68rem;
+  margin-inline-start: auto;
+}
+
+.skill-track {
+  inline-size: 100%;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--sage-track);
+  overflow: hidden;
+  border: 0.5px solid rgba(22, 30, 26, 0.25);
+}
+
+.sidebar-band-slate .skill-track {
+  background: var(--slate-track);
+}
+
+.skill-fill {
+  display: block;
+  block-size: 100%;
+  background: linear-gradient(90deg, #1E2C24 0%, #31493B 100%);
+  border-radius: 999px;
+}
+
+.sidebar-band-slate .skill-fill {
+  background: linear-gradient(90deg, #16242C 0%, #27414E 100%);
+}
+
+/* Right Main Column */
+.main-col {
+  padding: 1.2rem 1.45rem;
+  min-inline-size: 0;
+  color: var(--ink);
+}
+
+.bio-lead {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.86rem;
+  line-height: 1.46;
+  text-align: justify;
+}
+
+.main-h {
+  margin: 0.8rem 0 0.55rem 0;
+  padding-block: 0.2rem;
+  border-block-start: 2px solid var(--ink);
+  border-block-end: 1.5px solid var(--ink);
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-align: center;
+}
+
+.main-col > .main-h:first-child {
+  margin-block-start: 0;
+}
+
+/* Timeline Two-Column Entries */
+.edu-list,
+.exp-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.tl-row {
+  display: grid;
+  grid-template-columns: 4.9rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  font-size: 0.82rem;
+  line-height: 1.36;
+}
+
+.tl-date {
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding-block-start: 0.08rem;
+}
+
+.tl-body {
+  min-inline-size: 0;
+}
+
+.tl-title {
+  margin: 0 0 0.14rem 0;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tl-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.tl-bullets {
+  margin: 0.2rem 0 0 0;
+  padding-inline-start: 1.05rem;
+  font-size: 0.79rem;
+  line-height: 1.34;
+}
+
+.tl-bullets li {
+  margin-block-end: 0.16rem;
+}
+
+/* Numbered Achievements */
+.ach-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.28rem;
+  font-size: 0.79rem;
+  line-height: 1.34;
+}
+
+.ach-list li strong {
+  font-weight: 700;
+}
+
+.main-col a {
+  color: var(--accent-link);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.web-footer {
+  text-align: center;
+  color: var(--muted);
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  padding-block: 0 2rem;
+  padding-inline: 1rem;
+}
+
+.web-footer p {
+  text-align: center;
+  margin: 0 0 0.25rem 0;
+}
+
+/* Responsive Mobile Collapse */
+@container shortpage (inline-size < 740px) {
+  .cv-sheet {
+    grid-template-columns: 1fr;
+  }
+
+  .tl-row {
+    grid-template-columns: 1fr;
+    gap: 0.12rem;
+  }
+
+  .bio-lead {
+    text-align: left;
+  }
+}
+
+/* === Exact 2-Page A4 Print Layout === */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .site-header,
+  .skip-link,
+  .web-only {
+    display: none !important;
+  }
+
+  .pages-stage {
+    max-inline-size: none;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    display: block;
+  }
+
+  .cv-sheet {
+    inline-size: 210mm;
+    block-size: 297mm;
+    grid-template-columns: 71mm minmax(0, 1fr);
+    box-shadow: none;
+    border-radius: 0;
+    overflow: clip;
+    break-inside: avoid;
+  }
+
+  .cv-sheet + .cv-sheet {
+    break-before: page;
+  }
+
+  .sidebar-pad {
+    padding: 6.5mm 5.2mm;
+  }
+
+  .sidebar-band-slate {
+    padding: 4.5mm 5.2mm;
+  }
+
+  .sidebar-band-sage {
+    padding: 4.5mm 5.2mm 5mm 5.2mm;
+  }
+
+  .main-col {
+    padding: 6.2mm 7.2mm 5.5mm 7.2mm;
+  }
+
+  .brand-top {
+    padding-block-end: 3.5mm;
+  }
+
+  .brand-top h1,
+  .brand-top .p2-name {
+    font-size: 13.5pt;
+  }
+
+  .brand-top .brand-role {
+    font-size: 7.4pt;
+    margin-block-start: 1.5mm;
+  }
+
+  .brand-top .brand-creds,
+  .brand-top .stage-name {
+    font-size: 7.2pt;
+    margin-block-start: 1.2mm;
+  }
+
+  .p2-logo-wrap {
+    padding-block: 3mm 2mm;
+  }
+
+  .p2-logo-wrap img {
+    inline-size: 22mm;
+  }
+
+  .side-h {
+    margin: 3mm 0 2.2mm 0;
+    padding-block: 1mm;
+    font-size: 8.2pt;
+  }
+
+  .contact-list {
+    gap: 1.6mm;
+    font-size: 7.7pt;
+  }
+
+  .contact-label {
+    font-size: 6.8pt;
+  }
+
+  .skill-list {
+    gap: 1.85mm;
+  }
+
+  .skill-meta {
+    font-size: 7.3pt;
+  }
+
+  .skill-level {
+    font-size: 6.8pt;
+  }
+
+  .skill-track {
+    block-size: 4.5px;
+  }
+
+  .bio-lead {
+    font-size: 8.8pt;
+    line-height: 1.38;
+    margin-block-end: 3.2mm;
+  }
+
+  .main-h {
+    margin: 3.2mm 0 2.4mm 0;
+    padding-block: 0.9mm;
+    font-size: 9pt;
+  }
+
+  .edu-list,
+  .exp-list {
+    gap: 2mm;
+  }
+
+  .tl-row {
+    grid-template-columns: 19.5mm minmax(0, 1fr);
+    gap: 2.5mm;
+    font-size: 8.1pt;
+    line-height: 1.31;
+  }
+
+  .tl-date {
+    font-size: 7.2pt;
+  }
+
+  .tl-title {
+    font-size: 8.3pt;
+    margin-block-end: 0.5mm;
+  }
+
+  .tl-sub {
+    font-size: 7.8pt;
+  }
+
+  .tl-bullets {
+    margin-block-start: 0.8mm;
+    padding-inline-start: 4mm;
+    font-size: 7.8pt;
+    line-height: 1.29;
+  }
+
+  .tl-bullets li {
+    margin-block-end: 0.65mm;
+  }
+
+  .ach-list {
+    padding-inline-start: 4.5mm;
+    gap: 1.3mm;
+    font-size: 7.75pt;
+    line-height: 1.29;
+  }
+}
