@@ -88,7 +88,7 @@ def get_en_cv_data():
             },
         ],
         "training": [
-            "**Teacher of Dancing Diploma (IDTA)**, Dance Club International (June 2007).",
+            "**Teacher of Dancing Diploma (IDTA)**, Dance Club International (September 2006).",
             "**Basic First Aid Training Certification**, Meducation (January 2022).",
             "**Tae Kwon Do Instructor Diploma**, Athletic Club “MILON” (September 2001).",
             "**Certificate of Professional Driver Competence (CPC)** (13 September 2023).",

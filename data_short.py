@@ -60,7 +60,7 @@ def get_short_cv_data():
                 ("2014 – 2016", "MBA in Performing Arts & Performance, Bolton", "University of Bolton, UK · Merit Scholarship · ATEEN Equivalence · C2 English recognition."),
                 ("2006 – 2016", "Integrated Master & BA in Theatre, AUTH, Greece", "School of Drama, Faculty of Fine Arts · Directing, Acting & Dramatology · GPA 8.08/10."),
                 ("2009 – 2012", "BBA in Marketing & Business Strategy, Switzerland", "Institut Universitaire Kurt Bösch (IUKB) · Merit Scholarship."),
-                ("2007", "Teacher of Dancing Diploma (IDTA)", "Dance Club International · Additional diplomas: Tae Kwon Do (2001), First Aid (2022), Category C Driver (2023)."),
+                ("2006", "Teacher of Dancing Diploma (IDTA)", "Dance Club International · Additional diplomas: Tae Kwon Do (2001), First Aid (2022), Category C Driver (2023)."),
             ],
             "exp_p1_h": "Experience (Selected)",
             "exp_p1": [
@@ -197,7 +197,7 @@ def get_short_cv_data():
                 ("2014 – 2016", "MBA στις Παραστατικές Τέχνες, University of Bolton", "Ηνωμένο Βασίλειο · Υπότροφος · Αναγνώριση ΑΤΕΕΝ · Ισοτιμία C2 Αγγλικών."),
                 ("2006 – 2016", "Integrated Master & Πτυχίο Τμήματος Θεάτρου ΑΠΘ", "Σχολή Καλών Τεχνών · Σκηνοθεσία, Υποκριτική, Δραματολογία · Βαθμός 8,08/10."),
                 ("2009 – 2012", "BBA Μάρκετινγκ & Στρατηγικής, Ελβετία (IUKB)", "Institut Universitaire Kurt Bösch · Υπότροφος."),
-                ("2007", "Πιστοποίηση Εκπαιδευτή Χορού IDTA", "Dance Club International · Επίσης: Διδασκαλία Tae Kwon Do (2001), Πρώτες Βοήθειες (2022), Άδεια Γ΄ Κατηγορίας (2023)."),
+                ("2006", "Πιστοποίηση Εκπαιδευτή Χορού IDTA", "Dance Club International · Επίσης: Διδασκαλία Tae Kwon Do (2001), Πρώτες Βοήθειες (2022), Άδεια Γ΄ Κατηγορίας (2023)."),
             ],
             "exp_p1_h": "Εμπειρία (Επιλογή)",
             "exp_p1": [
